@@ -1,0 +1,13 @@
+{
+ "models": [
+  "light_unet",
+  "segresnet",
+  "swinunetr"
+ ],
+ "n_test_patients": 37,
+ "n_test_scans": 100,
+ "band_mm": 10.0,
+ "threshold": 0.5,
+ "n_null_maps": 200,
+ "enriched_min_ratio": 1.0
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks are not part of this repository
+*.ipynb
+.ipynb_checkpoints/
+
+# Pipeline outputs and data (never commit imaging data or checkpoints)
+outputs/
+/data/
+*.npz
+*.pt
+*.pth
+*.zip
+*.nii
+*.nii.gz
+!results/v4/maps/*.nii.gz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

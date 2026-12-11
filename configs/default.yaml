@@ -1,0 +1,59 @@
+# Default configuration. Values equal the built-in defaults (the v4 settings); edit the paths.
+seed: 0
+
+paths:
+  work_dir: outputs
+  coletta_zip: null          # local data.zip (Zenodo 10439149); downloaded when null
+  coletta_dir: null          # or an already-extracted directory
+  pub_release_dir: null      # REQUIRED: Coletta 2025 pub_release (Zenodo 16418628)
+  brats_root: null           # REQUIRED: BraTS 2024 post-treatment training data
+  extra_cache_dirs: []
+
+data:
+  grid_shape: [91, 109, 91]
+  voxel_mm: 2.0
+  labels: [resection_cavity, residual_tumor]
+  registration_mode: auto    # auto | header_resample | ants_affine
+  max_cases: null
+  qa_min_brain_dice: 0.80
+  n_jobs: 4
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+  splits_file: null
+
+maps:
+  eloquence_categories: [MOTOR, SENSORIAL, MOVEMENT_ARREST, SPEECH_ARREST, ANOMIA, SEMANTIC,
+                         PHONOLOGICAL, VERBAL_APRAXIA, AMODAL_ANOMIA]
+  structural_categories: [SEMANTIC, PHONOLOGICAL, SPEECH_ARREST]
+  kde_bandwidth_mm: 8.0
+  landmark_min_ratio: 1.5
+  primary_map: des_density
+
+train:
+  models: [light_unet, segresnet, swinunetr]
+  epochs: {light_unet: 60, segresnet: 60, swinunetr: 40}
+  lr: {light_unet: 1.0e-3, segresnet: 1.0e-3, swinunetr: 2.0e-4}
+  unet_base_channels: 16
+  swin_feature_size: 24
+  batch_size: 1
+  weight_decay: 1.0e-5
+  early_stop_patience: 10
+  grad_clip_norm: 1.0
+  use_amp: true
+  num_workers: 2
+  max_train_hours: null
+  pretrained: {}
+  run_nnunet: false
+  nnunet_trainer: nnUNetTrainer_100epochs
+
+eval:
+  pred_threshold: 0.5
+  band_mm: 10.0
+  n_bootstrap: 2000
+  n_permutations: 10000
+  n_null_maps: 200
+  enriched_min_ratio: 1.0
+  min_dice_diff: 0.01
+  min_ew_rel_diff: 0.10
+  alpha: 0.05

@@ -1,0 +1,19 @@
+claim,label,evidence,verdict
+B1 eloquence weighting changes model choice,resection_cavity,"best by Dice: ['light_unet']; best by eloquent error: ['swinunetr']; reversals: {'none': 2, 'weak': 1}",PARTIAL
+B2 errors concentrate in eloquent tissue [light_unet],resection_cavity,"calibrated 1.29 (1.09-1.53), Holm p 0.299; AUC 0.528 (0.484-0.571)",not supported
+B3 Dice cannot flag top eloquent-error scans [light_unet],resection_cavity,AUC 0.63 (0.39-0.84); raw volume 0.79,SUPPORTED
+B2 errors concentrate in eloquent tissue [segresnet],resection_cavity,"calibrated 1.50 (1.24-1.83), Holm p 0.323; AUC 0.547 (0.496-0.591)",not supported
+B3 Dice cannot flag top eloquent-error scans [segresnet],resection_cavity,AUC 0.51 (0.33-0.70); raw volume 0.78,SUPPORTED
+B2 errors concentrate in eloquent tissue [swinunetr],resection_cavity,"calibrated 1.32 (1.09-1.57), Holm p 0.378; AUC 0.529 (0.471-0.579)",not supported
+B3 Dice cannot flag top eloquent-error scans [swinunetr],resection_cavity,AUC 0.51 (0.32-0.71); raw volume 0.77,SUPPORTED
+B4 enriched subgroup (exploratory),resection_cavity,"12 patients; reversals {'none': 2, 'weak': 1}; calibrated enrichment light_unet 1.22 (p 0.27), segresnet 1.33 (p 0.18), swinunetr 1.32 (p 0.18)",see evidence
+B5 rankings depend on the eloquence map,resection_cavity,ew_error_ml__des_density: tau vs Dice 0.33; ew_error_ml__functional: tau vs Dice 0.33; ew_error_ml__functional_structural: tau vs Dice 0.33,descriptive
+B1 eloquence weighting changes model choice,residual_tumor,"best by Dice: ['swinunetr']; best by eloquent error: ['swinunetr']; reversals: {'none': 2, 'weak': 1}",PARTIAL
+B2 errors concentrate in eloquent tissue [light_unet],residual_tumor,"calibrated 1.07 (0.96-1.19), Holm p 1; AUC 0.510 (0.482-0.542)",not supported
+B3 Dice cannot flag top eloquent-error scans [light_unet],residual_tumor,AUC 0.50 (0.31-0.71); raw volume 0.87,SUPPORTED
+B2 errors concentrate in eloquent tissue [segresnet],residual_tumor,"calibrated 1.04 (0.92-1.16), Holm p 1; AUC 0.511 (0.482-0.542)",not supported
+B3 Dice cannot flag top eloquent-error scans [segresnet],residual_tumor,AUC 0.50 (0.29-0.71); raw volume 0.83,SUPPORTED
+B2 errors concentrate in eloquent tissue [swinunetr],residual_tumor,"calibrated 1.07 (0.97-1.17), Holm p 1; AUC 0.507 (0.482-0.534)",not supported
+B3 Dice cannot flag top eloquent-error scans [swinunetr],residual_tumor,AUC 0.49 (0.27-0.70); raw volume 0.87,SUPPORTED
+B4 enriched subgroup (exploratory),residual_tumor,"12 patients; reversals {'none': 2, 'weak': 1}; calibrated enrichment light_unet 1.24 (p 0.24), segresnet 1.18 (p 0.31), swinunetr 1.21 (p 0.29)",see evidence
+B5 rankings depend on the eloquence map,residual_tumor,ew_error_ml__des_density: tau vs Dice 0.33; ew_error_ml__functional: tau vs Dice 0.33; ew_error_ml__functional_structural: tau vs Dice 1.00,descriptive

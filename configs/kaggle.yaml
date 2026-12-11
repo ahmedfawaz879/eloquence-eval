@@ -1,0 +1,15 @@
+# Kaggle sessions (12 h limit). Attach Coletta + BraTS datasets as inputs, then e.g.
+#   !pip install -q "eloquence-eval[models] @ git+https://github.com/ahmedfawaz879/eloquence-eval.git"
+#   !eloquence-eval run -c kaggle.yaml
+# Every stage resumes from /kaggle/working; for session 2+ attach the previous output and list its cache
+# under paths.extra_cache_dirs (and copy zoo/ back into work_dir) so preprocessing and training resume.
+paths:
+  work_dir: /kaggle/working
+  pub_release_dir: /kaggle/input/pub-release-zip/pub_release
+  brats_root: /kaggle/input/2024-brats-glioma
+  extra_cache_dirs: []
+data:
+  n_jobs: 4
+train:
+  max_train_hours: 8.0
+  num_workers: 2

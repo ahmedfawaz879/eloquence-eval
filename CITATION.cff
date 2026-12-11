@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "eloquence-eval: eloquence-weighted evaluation of post-treatment glioma segmentation"
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/ahmedfawaz879/eloquence-eval"
+authors:
+  - family-names: Fawaz
+    given-names: Ahmed
+keywords:
+  - glioma
+  - segmentation
+  - BraTS
+  - eloquent cortex
+  - direct electrical stimulation
+  - evaluation metrics
+  - extent of resection

@@ -1,0 +1,4 @@
+Landmark,Expectation,MNI_X,MNI_Y,MNI_Z,Voxel_i,Voxel_j,Voxel_k,Actual_MNI_X,Actual_MNI_Y,Actual_MNI_Z,Functional_single_voxel,Functional_neighbourhood_mean,Functional_neighbourhood_max,Combined_single_voxel,Combined_neighbourhood_mean,Combined_neighbourhood_max
+left_precentral_hand_knob,high,-40.0,-20.0,55.0,65,53,64,-40.0,-20.0,56.0,0.9933333396911621,0.4054321050643921,0.996666669845581,0.9933333396911621,0.4054321050643921,0.996666669845581
+left_IFG_pars_opercularis,high,-50.0,20.0,10.0,70,73,41,-50.0,20.0,10.0,0.8297871947288513,0.5390070676803589,0.8829787373542786,0.8297871947288513,0.6457840204238892,1.0
+left_anterior_temporal_pole,low,-40.0,15.0,-35.0,65,70,18,-40.0,14.0,-36.0,0.6481481790542603,0.4569908082485199,0.6702127456665039,0.6481481790542603,0.4569908082485199,0.6702127456665039

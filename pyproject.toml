@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eloquence-eval"
+version = "1.0.0"
+description = "Eloquence-weighted evaluation of post-treatment glioma segmentation: null-calibrated enrichment and model-ranking analysis."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Fawaz" }]
+keywords = ["medical imaging", "segmentation", "glioma", "BraTS", "eloquent cortex", "evaluation metrics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "nibabel>=5.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "joblib>=1.3",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+# Model training / inference (light U-Net needs only torch; SegResNet and SwinUNETR need MONAI).
+models = ["torch>=2.1", "monai>=1.3", "einops>=0.7"]
+# Affine registration fallback when BraTS headers are not on the FSL MNI152 grid.
+registration = ["antspyx>=0.4"]
+# Optional nnU-Net v2 baseline.
+nnunet = ["nnunetv2>=2.4"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.5", "pre-commit>=3.5"]
+all = ["eloquence-eval[models,registration,dev]"]
+
+[project.scripts]
+eloquence-eval = "eloquence_eval.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/ahmedfawaz879/eloquence-eval#readme"
+Source = "https://github.com/ahmedfawaz879/eloquence-eval"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eloquence_eval = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: end-to-end tests that train a small network"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]
+# E501: long lines are allowed where they keep a formula on one line.
+# NPY002: legacy RandomState streams are deliberate - they reproduce the published v4 results exactly.
+ignore = ["E741", "B905", "E501", "NPY002"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/eloquence_eval/nnunet.py" = ["SIM112"]  # nnU-Net requires these exact env-var names
+
+[tool.coverage.run]
+source = ["eloquence_eval"]

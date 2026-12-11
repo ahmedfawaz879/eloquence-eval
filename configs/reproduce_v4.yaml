@@ -1,0 +1,6 @@
+# Reproduce the manuscript (v4) run: frozen patient split, v4 analysis settings.
+# Use together with default.yaml:  eloquence-eval run -c configs/default.yaml -c configs/reproduce_v4.yaml
+data:
+  splits_file: results/v4/splits/dataset_splits.csv
+paths:
+  work_dir: outputs/v4_reproduction

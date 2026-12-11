@@ -1,0 +1,13 @@
+scope,label,pair,delta_dice,dice_ci,delta_ew_error_ml,ew_ci,dice_favours,ew_favours,reversal
+all,resection_cavity,light_unet vs segresnet,0.08408932901191835,-0.021 to 0.192,-0.005015986824561142,-0.099 to 0.069,light_unet,light_unet,none
+all,resection_cavity,light_unet vs swinunetr,0.007566341761952922,-0.067 to 0.080,0.03393543219699202,-0.001 to 0.073,light_unet,swinunetr,weak
+all,resection_cavity,segresnet vs swinunetr,-0.07652298724996542,-0.174 to 0.015,0.03895141902155316,-0.027 to 0.131,swinunetr,swinunetr,none
+all,residual_tumor,light_unet vs segresnet,-0.02005559926090217,-0.063 to 0.015,-0.00013921485574924786,-0.023 to 0.015,segresnet,light_unet,weak
+all,residual_tumor,light_unet vs swinunetr,-0.030265923214581325,-0.076 to 0.012,0.010035958359340347,-0.012 to 0.029,swinunetr,swinunetr,none
+all,residual_tumor,segresnet vs swinunetr,-0.010210323953679157,-0.031 to 0.014,0.010175173215089595,-0.008 to 0.024,swinunetr,swinunetr,none
+enriched,resection_cavity,light_unet vs segresnet,0.02082473769436355,-0.168 to 0.227,-0.0014970900444757351,-0.246 to 0.205,light_unet,light_unet,none
+enriched,resection_cavity,light_unet vs swinunetr,0.008657407898603142,-0.125 to 0.158,0.09086724964777632,0.007 to 0.183,light_unet,swinunetr,weak
+enriched,resection_cavity,segresnet vs swinunetr,-0.012167329795760407,-0.194 to 0.164,0.09236433969225205,-0.087 to 0.316,swinunetr,swinunetr,none
+enriched,residual_tumor,light_unet vs segresnet,-0.040829088521039836,-0.147 to 0.042,-0.0008264295600708405,-0.063 to 0.041,segresnet,light_unet,weak
+enriched,residual_tumor,light_unet vs swinunetr,-0.043317657020848555,-0.152 to 0.043,0.005070286728086959,-0.050 to 0.053,swinunetr,swinunetr,none
+enriched,residual_tumor,segresnet vs swinunetr,-0.0024885684998087187,-0.016 to 0.013,0.0058967162881577995,-0.043 to 0.044,swinunetr,swinunetr,none
